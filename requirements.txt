@@ -1,0 +1,41 @@
+# Core dependencies
+asyncio-extras>=1.3.2; python_version < '3.7'
+
+# Audio processing
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# Wake word detection
+pvporcupine>=3.0.0
+
+# Speech-to-text
+faster-whisper>=0.10.0
+# Alternative: openai-whisper (slower but more compatible)
+# openai-whisper>=20231117
+scipy>=1.10.0  # For audio resampling
+
+# LLM inference - OpenAI API
+openai>=1.0.0
+
+# Text-to-speech
+piper-tts>=1.2.0
+# Alternative: coqui-tts (more features, larger)
+# TTS>=0.22.0
+
+# UI
+# Using tkinter (built into Python, no install needed)
+# For GIF animations and video playback
+Pillow>=10.0.0
+opencv-python>=4.8.0
+
+# Configuration
+PyYAML>=6.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Google Calendar Integration (optional)
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.1
+google-auth-oauthlib>=1.1.0
+

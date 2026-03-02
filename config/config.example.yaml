@@ -1,0 +1,66 @@
+# Misbil Bot Configuration
+# Copy this file to config.yaml and customize
+
+# Audio Input Configuration
+audio_input:
+  sample_rate: 16000      # Audio sample rate (Hz)
+  channels: 1             # Number of audio channels (1 = mono)
+  chunk_size: 1024        # Audio chunk size in samples
+  device: null            # Audio device index (null = auto-detect)
+                          # Use: python -c "import sounddevice as sd; print(sd.query_devices())"
+
+# Wake Word Detection
+wake_word:
+  keyword_path: null      # Path to custom Porcupine keyword file (.ppn)
+                          # Leave null to use built-in keywords
+  access_key: null        # Porcupine access key (if required)
+  sensitivity: 0.5        # Detection sensitivity (0.0-1.0)
+
+# Speech-to-Text Configuration
+stt:
+  model_size: base        # Whisper model size: tiny, base, small, medium, large
+                          # For Pi 4: recommend 'tiny' or 'base'
+  device: cpu             # Device: cpu or cuda
+  language: null          # Language code (e.g., 'en') or null for auto-detect
+  model_path: null        # Path to local model (optional)
+
+# LLM Engine Configuration
+llm:
+  model_path: models/llm/model.gguf  # Path to GGUF model file
+  n_ctx: 2048             # Context window size
+  n_threads: 4            # Number of CPU threads
+  temperature: 0.7        # Sampling temperature (0.0-1.0)
+  top_p: 0.9              # Top-p sampling
+  system_prompt: |
+    You are Misbil, a helpful AI assistant running on a Raspberry Pi.
+    Be concise, friendly, and helpful. Keep responses under 100 words.
+
+# Text-to-Speech Configuration
+tts:
+  voice: en_US-lessac-medium  # Piper voice name
+                              # See: https://github.com/rhasspy/piper/releases
+  model_path: null        # Path to local voice model (optional)
+  output_device: null     # Audio output device (null = system default)
+  sample_rate: 22050     # Output sample rate (Hz)
+
+# UI Display Configuration
+ui:
+  width: 720              # Display width (pixels)
+  height: 720             # Display height (pixels)
+  fullscreen: true        # Run in fullscreen mode
+  theme: dark             # Color theme: 'dark' or 'light'
+
+# Optional: Plugin Configuration
+plugins:
+  enabled:
+    - weather
+    - timer
+  # Plugin-specific configs can be added here
+
+# Optional: Cloud Integration (disabled by default)
+cloud:
+  enabled: false
+  # gcp:
+  #   project_id: your-project
+  #   credentials_path: path/to/credentials.json
+
